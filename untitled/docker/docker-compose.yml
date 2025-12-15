@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  consul:
+    image: hashicorp/consul:1.21.3
+    container_name: consul-server
+    ports:
+      - "8500:8500"     # UI Web
+      - "8600:8600/udp" # DNS
+      - "8600:8600"     # DNS TCP
+      - "8300:8300"     # Server RPC
+      - "8301:8301"     # Serf LAN
+      - "8301:8301/udp"
+      - "8302:8302"     # Serf WAN
+      - "8302:8302/udp"
+    command: agent -server -ui -node=consul-server -bootstrap-expect=1 -client=0.0.0.0 -bind=0.0.0.0 -data-dir=/consul/data
+    volumes:
+      - ./consul-data:/consul/data
+    restart: unless-stopped
